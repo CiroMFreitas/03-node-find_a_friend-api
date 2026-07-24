@@ -1,0 +1,14 @@
+
+import { PrismaPg } from '@prisma/adapter-pg';
+import { PrismaClient } from '../../prisma/generated/prisma';
+import { env } from '../env';
+
+export const schema =  new URL(env.DATABASE_URL).searchParams.get('schema') || 'public';
+console.log(schema)
+
+const adapter = new PrismaPg({ connectionString: env.DATABASE_URL }, { schema });
+
+export const prisma = new PrismaClient({
+  adapter,
+  log: env.NODE_ENV === 'dev' ? ['query'] : [],
+});

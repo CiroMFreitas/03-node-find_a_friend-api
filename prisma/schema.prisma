@@ -1,0 +1,54 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Idade {
+  FILHOTE
+  ADULTO
+}
+
+enum Porte {
+  PEQUENO
+  MEDIO
+  GRANDE
+}
+
+enum Ambiente {
+  AMPLO
+  PEQUENO
+  GAIOLA
+}
+
+model Org {
+  id         String @id @default(uuid())
+  nome       String
+  email      String @unique
+  cep        String
+  endereco   String
+  whatsapp   String
+  senha_hash String
+  pets       Pet[]
+}
+
+model Pet {
+  id            String    @id @default(uuid())
+  nome          String?
+  sobre         String?
+  idade         Idade?
+  porte         Porte?
+  energia       Int?
+  independencia Int?
+  ambiente      Ambiente?
+  cidade        String
+
+  org    Org    @relation(fields: [org_id], references: [id])
+  org_id String
+}

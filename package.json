@@ -1,0 +1,50 @@
+{
+  "name": "03-node-find_a_friend-api",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start:dev": "tsx watch src/server.ts",
+    "start": "node build/server.js",
+    "build": "tsup src --out-dir build",
+    "test": "vitest run --project unit",
+    "test:watch": "vitest --project unit",
+    "test:e2e": "vitest run --project e2e",
+    "test:e2e:watch": "vitest --project e2e",
+    "test:coverage": "vitest run --coverage",
+    "test:ui": "vitest --ui"
+  },
+  "devDependencies": {
+    "@rocketseat/eslint-config": "^1.2.0",
+    "@types/bcryptjs": "^2.4.2",
+    "@types/node": "^22.0.0",
+    "@types/supertest": "^2.0.12",
+    "@vitest/coverage-v8": "^3.2.4",
+    "@vitest/ui": "^3.2.4",
+    "eslint": "^8.34.0",
+    "npm-run-all": "^4.1.5",
+    "prisma": "^7.2.0",
+    "supertest": "^6.3.3",
+    "tsup": "^8.5.1",
+    "tsx": "^4.8.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.1.5",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^8.3.0",
+    "@fastify/jwt": "^6.7.0",
+    "@prisma/adapter-pg": "^7.2.0",
+    "@prisma/client": "^7.2.0",
+    "bcryptjs": "^2.4.3",
+    "dayjs": "^1.11.7",
+    "dotenv": "^16.0.3",
+    "fastify": "^4.13.0",
+    "pg": "^8.17.1",
+    "zod": "^3.20.6"
+  }
+}
